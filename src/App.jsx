@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import {
-  BrowserRouter,
+  HashRouter,
   Routes,
   Route,
   Navigate,
@@ -110,9 +110,9 @@ function Portal() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Portal />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
