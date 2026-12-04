@@ -1,7 +1,9 @@
 
 import { useState, useEffect } from "react";
 
-const API_URL = "http://localhost:5000/api/courses";
+const API_URL = import.meta.env.DEV
+  ? "http://localhost:5000/api/courses"
+  : "https://sdev255-course-portal-api.onrender.com/api/courses";
 
 const emptyForm = {
   name: "",
