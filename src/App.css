@@ -181,6 +181,144 @@ a:focus-visible {
   color: #68776e;
 }
 
+/* Course Management Page */
+
+.courses-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.courses-container h1 {
+  color: #123c32;
+  margin-bottom: 24px;
+}
+
+.course-form-section,
+.course-list {
+  background-color: white;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.course-form-section h2,
+.course-list h2 {
+  color: #123c32;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.course-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.course-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.course-form input,
+.course-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b8c9c2;
+  border-radius: 6px;
+  font: inherit;
+  box-sizing: border-box;
+  background-color: white;
+  color: #123c32;
+}
+
+.course-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.course-form input:focus,
+.course-form textarea:focus {
+  outline: 2px solid #287453;
+  outline-offset: 1px;
+}
+
+.course-form button {
+  align-self: flex-start;
+}
+
+/* Course Cards */
+
+.course-card {
+  background-color: #f4f8f6;
+  border: 1px solid #d5e2dc;
+  border-left: 5px solid #287453;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.course-card h3 {
+  color: #123c32;
+  margin-top: 0;
+}
+
+.course-card p {
+  color: #52665b;
+  line-height: 1.6;
+}
+
+.course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.course-actions button,
+.course-form button[type="button"] {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.course-actions button:first-child {
+  background-color: #287453;
+  color: white;
+}
+
+.course-actions button:last-child {
+  background-color: #b83232;
+  color: white;
+}
+
+.course-actions button:hover {
+  opacity: 0.85;
+}
+
+.course-form button[type="button"] {
+  background-color: #dceee2;
+  color: #123c32;
+}
+
+.courses-container button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.courses-container [role="alert"] {
+  color: #b83232;
+  font-weight: bold;
+}
+
 /* Footer */
 
 .footer {
@@ -218,5 +356,14 @@ a:focus-visible {
 
   .welcome-banner h1 {
     font-size: 28px;
+  }
+
+  .courses-container {
+    padding: 16px;
+  }
+
+  .course-form-section,
+  .course-list {
+    padding: 16px;
   }
 }

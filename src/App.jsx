@@ -11,6 +11,7 @@ import {
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Placeholder from "./pages/Placeholder";
+import Courses from "./pages/Courses";
 import "./App.css";
 
 function Portal() {
@@ -65,7 +66,7 @@ function Portal() {
           <>
             <Route
               path="/student/shopping"
-              element={<Placeholder title="Course Shopping" />}
+              element={<Courses role={role} />}
             />
 
             <Route
@@ -79,7 +80,7 @@ function Portal() {
           <>
             <Route
               path="/teacher/courses"
-              element={<Placeholder title="Teacher Course List" />}
+              element={<Courses role={role} />}
             />
 
             <Route
