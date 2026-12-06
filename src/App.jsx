@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   HashRouter,
@@ -10,9 +9,8 @@ import {
 
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
-import CourseShopping from "./pages/CourseShopping";
+import Courses from "./pages/Courses";
 import CourseReview from "./pages/CourseReview";
-import TeacherCourseList from "./pages/TeacherCourseList";
 import StudentList from "./pages/StudentList";
 import StudentReview from "./pages/StudentReview";
 import "./App.css";
@@ -69,7 +67,7 @@ function Portal() {
           <>
             <Route
               path="/student/shopping"
-              element={<CourseShopping title="Course Shopping" />}
+              element={<Courses role={role} />}
             />
 
             <Route
@@ -83,7 +81,7 @@ function Portal() {
           <>
             <Route
               path="/teacher/courses"
-              element={<TeacherCourseList title="Teacher Course List" />}
+              element={<Courses role={role} />}
             />
 
             <Route

@@ -1,0 +1,42 @@
+
+import process from "node:process";
+import express from "express";
+import cors from "cors";
+import courseRoutes from "./routes/courses.js";
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// Allowed frontend addresses
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:4173",
+  "https://batz2-ivytech.github.io"
+];
+
+// Middleware
+app.use(cors({ origin: allowedOrigins }));
+app.use(express.json());
+
+// Homepage test route
+app.get("/", (req, res) => {
+  res.json({
+    message: "Course Portal backend is running!",
+    coursesEndpoint: "/api/courses"
+  });
+});
+
+// API test route
+app.get("/api", (req, res) => {
+  res.json({
+    message: "Course Portal backend is running!"
+  });
+});
+
+// Course CRUD routes
+app.use("/api/courses", courseRoutes);
+
+// Start the server
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Backend running on port ${PORT}`);
+});
