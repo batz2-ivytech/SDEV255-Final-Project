@@ -1,7 +1,7 @@
-
 import process from "node:process";
 import express from "express";
 import cors from "cors";
+import authRoutes from "./routes/auth.js";
 import courseRoutes from "./routes/courses.js";
 
 const app = express();
@@ -15,13 +15,19 @@ const allowedOrigins = [
 ];
 
 // Middleware
-app.use(cors({ origin: allowedOrigins }));
+app.use(
+  cors({
+    origin: allowedOrigins,
+    allowedHeaders: ["Content-Type", "Authorization"]
+  })
+);
 app.use(express.json());
 
 // Homepage test route
 app.get("/", (req, res) => {
   res.json({
     message: "Course Portal backend is running!",
+    authEndpoint: "/api/auth",
     coursesEndpoint: "/api/courses"
   });
 });
@@ -33,7 +39,8 @@ app.get("/api", (req, res) => {
   });
 });
 
-// Course CRUD routes
+// Routes
+app.use("/api/auth", authRoutes);
 app.use("/api/courses", courseRoutes);
 
 // Start the server

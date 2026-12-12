@@ -1,21 +1,23 @@
-
 import { useState, useEffect } from "react";
+import { API_BASE_URL } from "../api";
 
-const API_URL = import.meta.env.DEV
-  ? "http://localhost:5000/api/courses"
-  : "https://sdev255-course-portal-api.onrender.com/api/courses";
+const API_URL = `${API_BASE_URL}/api/courses`;
 
-const emptyForm = {
-  name: "",
-  code: "",
-  description: "",
-  instructor: "",
-  credits: 3
-};
+function createEmptyForm(instructorName = "") {
+  return {
+    name: "",
+    code: "",
+    description: "",
+    instructor: instructorName,
+    credits: 3
+  };
+}
 
-function Courses({ role }) {
+function Courses({ role, user, token }) {
+  const defaultInstructor = role === "teacher" ? user?.name || "" : "";
+
   const [courses, setCourses] = useState([]);
-  const [form, setForm] = useState(emptyForm);
+  const [form, setForm] = useState(() => createEmptyForm(defaultInstructor));
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -23,7 +25,7 @@ function Courses({ role }) {
 
   const isTeacher = role === "teacher";
 
-  // READ: Refresh courses after changes
+  
   async function loadCourses() {
     try {
       const response = await fetch(API_URL);
@@ -47,20 +49,20 @@ function Courses({ role }) {
     let active = true;
 
     fetch(API_URL)
-      .then(response => {
+      .then((response) => {
         if (!response.ok) {
           throw new Error("Unable to load courses.");
         }
 
         return response.json();
       })
-      .then(data => {
+      .then((data) => {
         if (active) {
           setCourses(data);
           setError("");
         }
       })
-      .catch(err => {
+      .catch((err) => {
         if (active) {
           setError(err.message);
         }
@@ -80,7 +82,7 @@ function Courses({ role }) {
   function handleChange(event) {
     const { name, value } = event.target;
 
-    setForm(previous => ({
+    setForm((previous) => ({
       ...previous,
       [name]: value
     }));
@@ -93,14 +95,13 @@ function Courses({ role }) {
     setSaving(true);
 
     try {
-      const url = editingId
-        ? `${API_URL}/${editingId}`
-        : API_URL;
+      const url = editingId ? `${API_URL}/${editingId}` : API_URL;
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({
           ...form,
@@ -108,11 +109,13 @@ function Courses({ role }) {
         })
       });
 
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        throw new Error("Unable to save course.");
+        throw new Error(data.message || "Unable to save course.");
       }
 
-      setForm(emptyForm);
+      setForm(createEmptyForm(defaultInstructor));
       setEditingId(null);
       await loadCourses();
     } catch (err) {
@@ -122,7 +125,7 @@ function Courses({ role }) {
     }
   }
 
-  // Populate the form for editing
+  
   function handleEdit(course) {
     setEditingId(course.id);
 
@@ -138,7 +141,7 @@ function Courses({ role }) {
   // Cancel editing
   function handleCancel() {
     setEditingId(null);
-    setForm(emptyForm);
+    setForm(createEmptyForm(defaultInstructor));
   }
 
   // DELETE a course
@@ -149,11 +152,16 @@ function Courses({ role }) {
 
     try {
       const response = await fetch(`${API_URL}/${id}`, {
-        method: "DELETE"
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       });
 
+      const data = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        throw new Error("Unable to delete course.");
+        throw new Error(data.message || "Unable to delete course.");
       }
 
       if (editingId === id) {
@@ -168,17 +176,13 @@ function Courses({ role }) {
 
   return (
     <main className="courses-container">
-      <h1>
-        {isTeacher ? "Course Management" : "Course Shopping"}
-      </h1>
+      <h1>{isTeacher ? "Course Management" : "Course Shopping"}</h1>
 
       {error && <p role="alert">{error}</p>}
 
       {isTeacher && (
         <section className="course-form-section">
-          <h2>
-            {editingId ? "Edit Course" : "Create Course"}
-          </h2>
+          <h2>{editingId ? "Edit Course" : "Create Course"}</h2>
 
           <form className="course-form" onSubmit={handleSubmit}>
             <label>
@@ -233,11 +237,7 @@ function Courses({ role }) {
               />
             </label>
 
-            <button
-              className="portal-button"
-              type="submit"
-              disabled={saving}
-            >
+            <button className="portal-button" type="submit" disabled={saving}>
               {saving
                 ? "Saving..."
                 : editingId
@@ -246,11 +246,7 @@ function Courses({ role }) {
             </button>
 
             {editingId && (
-              <button
-                type="button"
-                onClick={handleCancel}
-                disabled={saving}
-              >
+              <button type="button" onClick={handleCancel} disabled={saving}>
                 Cancel
               </button>
             )}
@@ -266,32 +262,44 @@ function Courses({ role }) {
         ) : courses.length === 0 ? (
           <p>No courses available.</p>
         ) : (
-          courses.map(course => (
-            <article className="course-card" key={course.id}>
-              <h3>{course.code} - {course.name}</h3>
-              <p>{course.description}</p>
-              <p>Instructor: {course.instructor}</p>
-              <p>Credit Hours: {course.credits}</p>
+          courses.map((course) => {
+            const canManage = isTeacher && course.createdBy === user?.id;
 
-              {isTeacher && (
-                <div className="course-actions">
-                  <button
-                    onClick={() => handleEdit(course)}
-                    disabled={saving}
-                  >
-                    Edit
-                  </button>
+            return (
+              <article className="course-card" key={course.id}>
+                <h3>
+                  {course.code} - {course.name}
+                </h3>
+                <p>{course.description}</p>
+                <p>Instructor: {course.instructor}</p>
+                <p>Credit Hours: {course.credits}</p>
 
-                  <button
-                    onClick={() => handleDelete(course.id)}
-                    disabled={saving}
-                  >
-                    Delete
-                  </button>
-                </div>
-              )}
-            </article>
-          ))
+                {canManage && (
+                  <div className="course-actions">
+                    <button
+                      onClick={() => handleEdit(course)}
+                      disabled={saving}
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      onClick={() => handleDelete(course.id)}
+                      disabled={saving}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                )}
+
+                {isTeacher && !canManage && (
+                  <p className="course-owner-note">
+                    Managed by another instructor
+                  </p>
+                )}
+              </article>
+            );
+          })
         )}
       </section>
     </main>

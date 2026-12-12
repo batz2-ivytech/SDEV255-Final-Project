@@ -1,7 +1,7 @@
-
 import express from "express";
 import fs from "node:fs";
 import { randomUUID } from "node:crypto";
+import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = express.Router();
 const dataFile = new URL("../data/courses.json", import.meta.url);
@@ -48,7 +48,7 @@ router.get("/", (req, res) => {
 // READ: Get a specific course
 router.get("/:id", (req, res) => {
   const courses = readCourses();
-  const course = courses.find(c => c.id === req.params.id);
+  const course = courses.find((c) => c.id === req.params.id);
 
   if (!course) {
     return res.status(404).json({ message: "Course not found" });
@@ -57,8 +57,8 @@ router.get("/:id", (req, res) => {
   res.json(course);
 });
 
-// CREATE: Add a new course
-router.post("/", (req, res) => {
+// CREATE: Add a new course (Teachers only)
+router.post("/", requireAuth, requireRole("teacher"), (req, res) => {
   const courseData = validateCourse(req.body || {});
 
   if (!courseData) {
@@ -69,7 +69,8 @@ router.post("/", (req, res) => {
 
   const newCourse = {
     id: randomUUID(),
-    ...courseData
+    ...courseData,
+    createdBy: req.user.id
   };
 
   courses.push(newCourse);
@@ -78,13 +79,19 @@ router.post("/", (req, res) => {
   res.status(201).json(newCourse);
 });
 
-// UPDATE: Edit an existing course
-router.put("/:id", (req, res) => {
+// UPDATE: Edit an existing course (Creator teacher only)
+router.put("/:id", requireAuth, requireRole("teacher"), (req, res) => {
   const courses = readCourses();
-  const index = courses.findIndex(c => c.id === req.params.id);
+  const index = courses.findIndex((c) => c.id === req.params.id);
 
   if (index === -1) {
     return res.status(404).json({ message: "Course not found" });
+  }
+
+  if (courses[index].createdBy !== req.user.id) {
+    return res
+      .status(403)
+      .json({ message: "You can only edit courses you created." });
   }
 
   const courseData = validateCourse(req.body || {});
@@ -95,20 +102,27 @@ router.put("/:id", (req, res) => {
 
   courses[index] = {
     ...courseData,
-    id: courses[index].id
+    id: courses[index].id,
+    createdBy: courses[index].createdBy
   };
 
   saveCourses(courses);
   res.json(courses[index]);
 });
 
-// DELETE: Remove a course
-router.delete("/:id", (req, res) => {
+// DELETE: Remove a course (Creator teacher only)
+router.delete("/:id", requireAuth, requireRole("teacher"), (req, res) => {
   const courses = readCourses();
-  const index = courses.findIndex(c => c.id === req.params.id);
+  const index = courses.findIndex((c) => c.id === req.params.id);
 
   if (index === -1) {
     return res.status(404).json({ message: "Course not found" });
+  }
+
+  if (courses[index].createdBy !== req.user.id) {
+    return res
+      .status(403)
+      .json({ message: "You can only delete courses you created." });
   }
 
   courses.splice(index, 1);

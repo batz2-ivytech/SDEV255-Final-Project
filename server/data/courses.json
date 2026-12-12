@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "course-sdev255",
+    "name": "Web Application Development",
+    "code": "SDEV 255",
+    "description": "Full-stack JavaScript development using React, Node.js, and Express.",
+    "instructor": "Prof. Psaro",
+    "credits": 3,
+    "createdBy": "teacher-1"
+  },
+  {
+    "id": "course-dbms110",
+    "name": "Introduction to Data Analytics",
+    "code": "DBMS 110",
+    "description": "Relational database design, normalization, and SQL querying.",
+    "instructor": "Prof. Psaro",
+    "credits": 3,
+    "createdBy": "teacher-1"
+  },
+  {
+    "id": "course-sdev140",
+    "name": "Introduction to Software Development",
+    "code": "SDEV 140",
+    "description": "Core programming logic, problem-solving, and software lifecycle basics.",
+    "instructor": "Prof. Torneko Taloon",
+    "credits": 3,
+    "createdBy": "teacher-2"
+  }
+]
