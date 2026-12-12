@@ -145,7 +145,18 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-/* Temporary Login Page */
+
+/* Navbar User Badge */
+
+.nav-user {
+  font-size: 14px;
+  color: #dceee2;
+  padding: 6px 12px;
+  border: 1px solid rgba(220, 238, 226, 0.35);
+  border-radius: 20px;
+}
+
+/* Login & Registration Page */
 
 .login-container {
   min-height: 100vh;
@@ -157,28 +168,152 @@ a:focus-visible {
 
 .login-card {
   background-color: white;
-  padding: 40px;
+  padding: 36px;
   border-radius: 12px;
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-  text-align: center;
   width: 100%;
-  max-width: 450px;
+  max-width: 460px;
 }
 
 .login-card h1 {
   color: #123c32;
+  margin-top: 0;
+  margin-bottom: 8px;
+  text-align: center;
 }
 
-.login-card .portal-button {
-  margin: 10px;
-  min-width: 120px;
+.login-subtitle {
+  text-align: center;
+  color: #52665b;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 14px;
 }
 
-.login-card p:last-child {
-  margin-top: 20px;
-  margin-bottom: 0;
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.auth-tab {
+  padding: 10px;
+  border: 1px solid #b8c9c2;
+  border-radius: 6px;
+  background-color: #f4f8f6;
+  color: #123c32;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background-color: #123c32;
+  border-color: #123c32;
+  color: white;
+}
+
+.login-error {
+  background-color: #fdecec;
+  border: 1px solid #f5c2c2;
+  color: #b83232;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  color: #123c32;
+  font-size: 14px;
+}
+
+.login-form input,
+.login-form select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #b8c9c2;
+  border-radius: 6px;
+  font: inherit;
+  box-sizing: border-box;
+  background-color: white;
+  color: #123c32;
+}
+
+.login-form input:focus,
+.login-form select:focus {
+  outline: 2px solid #287453;
+  outline-offset: 1px;
+}
+
+.login-submit {
+  width: 100%;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+.login-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.demo-accounts {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #d5e0d9;
+}
+
+.demo-heading {
   font-size: 13px;
+  font-weight: 600;
+  color: #52665b;
+  margin-top: 0;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.demo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.demo-account-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #d5e2dc;
+  border-radius: 6px;
+  background-color: #f4f8f6;
+  color: #123c32;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.demo-account-button:hover {
+  background-color: #dceee2;
+}
+
+.course-owner-note {
+  font-size: 13px;
+  font-style: italic;
   color: #68776e;
+  margin-bottom: 0;
 }
 
 /* Course Management Page */

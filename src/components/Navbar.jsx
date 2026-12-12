@@ -1,7 +1,6 @@
-
 import { NavLink } from "react-router-dom";
 
-function Navbar({ role, onSignOut }) {
+function Navbar({ role, user, onSignOut }) {
   const isTeacher = role === "teacher";
 
   return (
@@ -35,6 +34,12 @@ function Navbar({ role, onSignOut }) {
               Course Review
             </NavLink>
           </>
+        )}
+
+        {user && (
+          <span className="nav-user">
+            {user.name || user.username}
+          </span>
         )}
 
         <button
