@@ -110,6 +110,9 @@ function Courses({ role, user, token }) {
         body: JSON.stringify({
           ...form,
           credits: Number(form.credits)
+          week: Number(form.week),
+          seats: Number(form.seats)
+          classDay: Array.isArray(form.classDay) ? form.classDay : []
         })
       });
 
