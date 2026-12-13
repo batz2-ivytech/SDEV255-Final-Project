@@ -18,7 +18,7 @@ function saveCourses(courses) {
 
 // Validate course information
 function validateCourse(body) {
-  const { name, code, description, instructor, credits } = body;
+  const { name, code, description, instructor, credits, week, classDay, seats, status } = body;
 
   if (
     typeof name !== "string" || !name.trim() ||
@@ -36,7 +36,11 @@ function validateCourse(body) {
     code: code.trim(),
     description: description.trim(),
     instructor: instructor.trim(),
-    credits: Number(credits)
+    credits: Number(credits), 
+    week: Number(week),
+    classDay: Array.isArray(classDay) ? classDay: [],
+    seats: Number. isInteger(Number(seats)) ? Number(seats) : 0,
+    status: typeof status === "string" ? status.trim() : "available"
   };
 }
 
