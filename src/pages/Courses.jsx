@@ -256,28 +256,27 @@ function Courses({ role, user, token }) {
               </select>
             </label>
             
+            const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Virtual"];
+
             <label>
               Class Days
-              <select
-                name="classDay"
-                multiple
-                size={6}
-                value={form.classDay}
-                onChange={(event) => {
-                  const selected = Array.from(
-                    event.target.selectedOptions,
-                    (option) => option.value
-                  );
-                  setForm((previous) => ({ ...previous, classDay: selected }));
-                }}
-              >
-                <option value="M">Monday</option>
-                <option value="T">Tuesday</option>
-                <option value="W">Wednesday</option>
-                <option value="TH">Thursday</option>
-                <option value="F">Friday</option>
-                <option value="V">Virtual</option>
-              </select>
+              <div className="class-days">
+                {days.map((day) => (
+                  <label key={day}>
+                    <input
+                      type="checkbox"
+                      checked={form.classDay.includes(day)}
+                      onChange={(e) => {
+                        const classDay = e.target.checked
+                          ? [...form.classDay, day]
+                          : form.classDay.filter((selectedDay) => selectedDay !== day);
+                        setForm({ ...form, classDay });
+                      }}
+                    />
+                    {day}
+                  </label>
+                ))}
+              </div>
             </label>
             
             <label>
