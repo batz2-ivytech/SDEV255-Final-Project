@@ -9,7 +9,11 @@ function createEmptyForm(instructorName = "") {
     code: "",
     description: "",
     instructor: instructorName,
-    credits: 3
+    credits: 3,
+    week: "1",
+    classDay: [],
+    seats: 0,
+    status: "available"
   };
 }
 
@@ -134,7 +138,11 @@ function Courses({ role, user, token }) {
       code: course.code,
       description: course.description,
       instructor: course.instructor,
-      credits: course.credits
+      credits: course.credits,
+      week: course.week,
+      classDay: course.classDay || [],
+      seats: course.seats,
+      status: course.status
     });
   }
 
@@ -237,6 +245,57 @@ function Courses({ role, user, token }) {
               />
             </label>
 
+            <label>
+              Week
+              <select name="week" value={form.week} onChange={handleChange}>
+                <option value="1">1st Week</option>
+                <option value="2">2nd Week</option>
+              </select>
+            </label>
+            
+            <label>
+              Class Days
+              <select
+                name="classDay"
+                multiple
+                size={6}
+                value={form.classDay}
+                onChange={(event) => {
+                  const selected = Array.from(
+                    event.target.selectedOptions,
+                    (option) => option.value
+                  );
+                  setForm((previous) => ({ ...previous, classDay: selected }));
+                }}
+              >
+                <option value="M">Monday</option>
+                <option value="T">Tuesday</option>
+                <option value="W">Wednesday</option>
+                <option value="TH">Thursday</option>
+                <option value="F">Friday</option>
+                <option value="V">Virtual</option>
+              </select>
+            </label>
+            
+            <label>
+              Seats Available
+              <input
+                type="number"
+                name="seats"
+                min="0"
+                value={form.seats}
+                onChange={handleChange}
+              />
+            </label>
+            
+            <label>
+              Status
+              <select name="status" value={form.status} onChange={handleChange}>
+                <option value="available">Available</option>
+                <option value="full">Full</option>
+              </select>
+            </label>
+
             <button className="portal-button" type="submit" disabled={saving}>
               {saving
                 ? "Saving..."
@@ -273,6 +332,12 @@ function Courses({ role, user, token }) {
                 <p>{course.description}</p>
                 <p>Instructor: {course.instructor}</p>
                 <p>Credit Hours: {course.credits}</p>
+                <p>Week: {course.week === "2" ? "2nd" : "1st"} Week</p>
+                <p>Class Day: {course.classDay}</p>
+                <p>
+                  Seats: {course.seats} —{" "}
+                  <strong>{course.status === "available" ? "Available" : "Full"}</strong>
+                </p>
 
                 {canManage && (
                   <div className="course-actions">
