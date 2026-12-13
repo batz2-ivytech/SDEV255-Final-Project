@@ -39,8 +39,8 @@ function validateCourse(body) {
     credits: Number(credits), 
     week: Number(week),
     classDay: Array.isArray(classDay) ? classDay: [],
-    seats: Number.isInterger(Number(seats)) ? Number(seats) : 0,
-    status: typeof status === "string" ? status.trim() : "Open"
+    seats: Number. isInteger(Number(seats)) ? Number(seats) : 0,
+    status: typeof status === "string" ? status.trim() : "available"
   };
 }
 
