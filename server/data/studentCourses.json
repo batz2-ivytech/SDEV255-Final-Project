@@ -1,0 +1,140 @@
+{
+  "748499": [],
+  "768490": [
+    {
+      "name": "Art Appreciation",
+      "code": "AH 101",
+      "description": "Basic color theory and painting techniques while understanding why art is important",
+      "instructor": "Prof. Cornflower",
+      "credits": 1,
+      "week": 2,
+      "classDay": [
+        "W"
+      ],
+      "seats": 22,
+      "status": "Enrolled",
+      "id": "018fd77c-b0f9-4c1e-b53f-f67f41934a00",
+      "createdBy": "teacher-1"
+    },
+    {
+      "id": "37d6fcf6-3b94-48c3-adeb-e7b0f8c2b153",
+      "name": "Creative Writing",
+      "code": "ENGL 207",
+      "description": "Self expression through fiction, poetry, drama, and creative nonfiction writings",
+      "instructor": "Prof. Haiku",
+      "credits": 2,
+      "week": 1,
+      "classDay": [
+        "TH",
+        "V"
+      ],
+      "seats": 10,
+      "status": "In Progress",
+      "createdBy": "teacher-1"
+    },
+    {
+      "name": "Introduction to Software Development",
+      "code": "SDEV 140",
+      "description": "Core programming logic, problem-solving, and software lifecycle basics.",
+      "instructor": "Prof. Torneko Taloon",
+      "credits": 3,
+      "week": 1,
+      "classDay": [
+        "M",
+        "F"
+      ],
+      "seats": 87,
+      "status": "In Progress",
+      "id": "course-sdev140",
+      "createdBy": "teacher-2"
+    },
+    {
+      "name": "Advanced Human Physiology",
+      "code": "HP 201",
+      "description": "Heavy loaded class, going deep into homeostasis, organ functions and relations between the two.",
+      "instructor": "Prof. Veen",
+      "credits": 6,
+      "week": 2,
+      "classDay": [
+        "M",
+        "TH",
+        "V"
+      ],
+      "seats": 46,
+      "status": "Enrolled",
+      "id": "3b9b6ce7-0438-4fc1-aa0e-4c3b48dd2608",
+      "createdBy": "teacher-2"
+    }
+  ],
+  "768491": [
+    {
+      "name": "Introduction to Software Development",
+      "code": "SDEV 140",
+      "description": "Core programming logic, problem-solving, and software lifecycle basics.",
+      "instructor": "Prof. Torneko Taloon",
+      "credits": 3,
+      "week": 1,
+      "classDay": [
+        "M",
+        "F"
+      ],
+      "seats": 86,
+      "status": "In Progress",
+      "id": "course-sdev140",
+      "createdBy": "teacher-2"
+    },
+    {
+      "name": "Art Appreciation",
+      "code": "AH 101",
+      "description": "Basic color theory and painting techniques while understanding why art is important",
+      "instructor": "Prof. Cornflower",
+      "credits": 1,
+      "week": 2,
+      "classDay": [
+        "W"
+      ],
+      "seats": 21,
+      "status": "Enrolled",
+      "id": "018fd77c-b0f9-4c1e-b53f-f67f41934a00",
+      "createdBy": "teacher-1"
+    }
+  ],
+  "768492": [],
+  "778495": [
+    {
+      "name": "Art Appreciation",
+      "code": "AH 101",
+      "description": "Basic color theory and painting techniques while understanding why art is important",
+      "instructor": "Prof. Cornflower",
+      "credits": 1,
+      "week": 2,
+      "classDay": [
+        "W"
+      ],
+      "seats": 20,
+      "isGeneralEd": true,
+      "id": "018fd77c-b0f9-4c1e-b53f-f67f41934a00",
+      "createdBy": "teacher-1",
+      "totalSeats": 21,
+      "status": "Enrolled"
+    },
+    {
+      "name": "Creative Writing",
+      "code": "ENGL 207",
+      "description": "Self expression through fiction, poetry, drama, and creative nonfiction writings",
+      "instructor": "Prof. Haiku",
+      "credits": 2,
+      "week": 1,
+      "classDay": [
+        "TH",
+        "V"
+      ],
+      "seats": 9,
+      "isGeneralEd": true,
+      "id": "37d6fcf6-3b94-48c3-adeb-e7b0f8c2b153",
+      "createdBy": "teacher-1",
+      "totalSeats": 10,
+      "status": "In Progress"
+    }
+  ]
+}

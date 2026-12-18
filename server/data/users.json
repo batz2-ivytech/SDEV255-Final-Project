@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "teacher-1",
+    "username": "teacher1",
+    "name": "Prof. Psaro",
+    "role": "teacher",
+    "passwordHash": "$2b$10$OC9LAs.Vxxp2oNwHuvb2wuP09/a4s5wWHGGi4iyDBiZEDLW8smAHO"
+  },
+  {
+    "id": "teacher-2",
+    "username": "teacher2",
+    "name": "Prof. Torneko Taloon",
+    "role": "teacher",
+    "passwordHash": "$2b$10$OC9LAs.Vxxp2oNwHuvb2wuP09/a4s5wWHGGi4iyDBiZEDLW8smAHO"
+  },
+  {
+    "id": "768490",
+    "username": "student1",
+    "name": "Jessica Albert",
+    "role": "student",
+    "passwordHash": "$2b$10$OC9LAs.Vxxp2oNwHuvb2wuP09/a4s5wWHGGi4iyDBiZEDLW8smAHO"
+  }
+]
