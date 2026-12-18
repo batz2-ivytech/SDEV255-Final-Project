@@ -1,3 +1,4 @@
+
 import express from "express";
 import fs from "node:fs";
 import { randomUUID } from "node:crypto";
@@ -18,7 +19,17 @@ function saveCourses(courses) {
 
 // Validate course information
 function validateCourse(body) {
-  const { name, code, description, instructor, credits, week, classDay, seats, status } = body;
+  const {
+    name,
+    code,
+    description,
+    instructor,
+    credits,
+    week,
+    classDay,
+    seats,
+    isGeneralEd
+  } = body;
 
   if (
     typeof name !== "string" || !name.trim() ||
@@ -26,7 +37,10 @@ function validateCourse(body) {
     typeof description !== "string" ||
     typeof instructor !== "string" || !instructor.trim() ||
     !Number.isInteger(Number(credits)) ||
-    Number(credits) < 1
+    Number(credits) < 1 ||
+    ![1, 2].includes(Number(week)) ||
+    !Number.isInteger(Number(seats)) ||
+    Number(seats) < 0
   ) {
     return null;
   }
@@ -36,11 +50,11 @@ function validateCourse(body) {
     code: code.trim(),
     description: description.trim(),
     instructor: instructor.trim(),
-    credits: Number(credits), 
+    credits: Number(credits),
     week: Number(week),
-    classDay: Array.isArray(classDay) ? classDay: [],
-    seats: Number. isInteger(Number(seats)) ? Number(seats) : 0,
-    status: typeof status === "string" ? status.trim() : "available"
+    classDay: Array.isArray(classDay) ? classDay : [],
+    seats: Number(seats),
+    isGeneralEd: isGeneralEd === true || isGeneralEd === "true"
   };
 }
 
@@ -74,6 +88,8 @@ router.post("/", requireAuth, requireRole("teacher"), (req, res) => {
   const newCourse = {
     id: randomUUID(),
     ...courseData,
+    totalSeats: courseData.seats,
+    status: courseData.seats > 0 ? "available" : "full",
     createdBy: req.user.id
   };
 
@@ -104,10 +120,31 @@ router.put("/:id", requireAuth, requireRole("teacher"), (req, res) => {
     return res.status(400).json({ message: "Invalid course information" });
   }
 
+  const existingCourse = courses[index];
+
+  const oldCapacity = Number(
+    existingCourse.totalSeats ?? existingCourse.seats
+  );
+
+  const oldRemaining = Number(existingCourse.seats);
+
+  const enrolledCount = Math.max(0, oldCapacity - oldRemaining);
+
+  if (courseData.seats < enrolledCount) {
+    return res.status(400).json({
+      message: "Capacity cannot be lower than the number of students enrolled."
+    });
+  }
+
+  const remainingSeats = courseData.seats - enrolledCount;
+
   courses[index] = {
     ...courseData,
-    id: courses[index].id,
-    createdBy: courses[index].createdBy
+    id: existingCourse.id,
+    createdBy: existingCourse.createdBy,
+    totalSeats: courseData.seats,
+    seats: remainingSeats,
+    status: remainingSeats > 0 ? "available" : "full"
   };
 
   saveCourses(courses);

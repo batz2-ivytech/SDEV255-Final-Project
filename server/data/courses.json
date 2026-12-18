@@ -1,29 +1,287 @@
 [
   {
-    "id": "course-sdev255",
     "name": "Web Application Development",
     "code": "SDEV 255",
     "description": "Full-stack JavaScript development using React, Node.js, and Express.",
     "instructor": "Prof. Psaro",
     "credits": 3,
+    "week": 2,
+    "classDay": [
+      "V"
+    ],
+    "seats": 0,
+    "status": "full",
+    "id": "course-sdev255",
     "createdBy": "teacher-1"
   },
   {
-    "id": "course-dbms110",
     "name": "Introduction to Data Analytics",
     "code": "DBMS 110",
     "description": "Relational database design, normalization, and SQL querying.",
     "instructor": "Prof. Psaro",
     "credits": 3,
+    "week": 1,
+    "classDay": [
+      "V"
+    ],
+    "seats": 0,
+    "status": "full",
+    "id": "course-dbms110",
     "createdBy": "teacher-1"
   },
   {
-    "id": "course-sdev140",
     "name": "Introduction to Software Development",
     "code": "SDEV 140",
     "description": "Core programming logic, problem-solving, and software lifecycle basics.",
     "instructor": "Prof. Torneko Taloon",
     "credits": 3,
+    "week": 1,
+    "classDay": [
+      "M",
+      "F"
+    ],
+    "seats": 86,
+    "status": "available",
+    "id": "course-sdev140",
+    "createdBy": "teacher-2"
+  },
+  {
+    "name": "Art Appreciation",
+    "code": "AH 101",
+    "description": "Basic color theory and painting techniques while understanding why art is important",
+    "instructor": "Prof. Cornflower",
+    "credits": 1,
+    "week": 2,
+    "classDay": [
+      "W"
+    ],
+    "seats": 20,
+    "isGeneralEd": true,
+    "id": "018fd77c-b0f9-4c1e-b53f-f67f41934a00",
+    "createdBy": "teacher-1",
+    "totalSeats": 21,
+    "status": "available"
+  },
+  {
+    "name": "Advanced Human Physiology",
+    "code": "HP 201",
+    "description": "Heavy loaded class, going deep into homeostasis, organ functions and relations between the two.",
+    "instructor": "Prof. Veen",
+    "credits": 6,
+    "week": 2,
+    "classDay": [
+      "M",
+      "TH",
+      "V"
+    ],
+    "seats": 46,
+    "status": "available",
+    "id": "3b9b6ce7-0438-4fc1-aa0e-4c3b48dd2608",
+    "createdBy": "teacher-2"
+  },
+  {
+    "name": "Business Law",
+    "code": "BUSN 211",
+    "description": "Jumbled up English and run on sentences.",
+    "instructor": "Prof. Firm",
+    "credits": 3,
+    "week": 2,
+    "classDay": [
+      "V",
+      "W"
+    ],
+    "seats": 12,
+    "status": "available",
+    "id": "2fde455d-8103-4d69-bc8a-1cd6be8d7ef5",
+    "createdBy": "teacher-2"
+  },
+  {
+    "name": "Soil Science",
+    "code": "AGRI 117",
+    "description": "Classifications and characterizations of soils and the difference between  soils including physical, chemical, and biological properties.",
+    "instructor": "Prof. Mudd",
+    "credits": 3,
+    "week": 1,
+    "classDay": [
+      "W"
+    ],
+    "seats": 0,
+    "status": "full",
+    "id": "1e9a141d-9c2d-4bac-872b-7dde51c98789",
+    "createdBy": "teacher-2"
+  },
+  {
+    "id": "f2e899e4-e77f-4286-a881-a15b5a8d16ee",
+    "name": "Electronic Circuit Analysis",
+    "code": "EECT 121",
+    "description": "Capacitors, inductors, RC, RL,  switching circuits and more on building computers from bottom to top",
+    "instructor": "Prof. Boolean",
+    "credits": 3,
+    "week": 2,
+    "classDay": [
+      "M",
+      "T",
+      "F"
+    ],
+    "seats": 17,
+    "status": "available",
+    "createdBy": "teacher-2"
+  },
+  {
+    "name": "Creative Writing",
+    "code": "ENGL 207",
+    "description": "Self expression through fiction, poetry, drama, and creative nonfiction writings",
+    "instructor": "Prof. Haiku",
+    "credits": 2,
+    "week": 1,
+    "classDay": [
+      "TH",
+      "V"
+    ],
+    "seats": 9,
+    "isGeneralEd": true,
+    "id": "37d6fcf6-3b94-48c3-adeb-e7b0f8c2b153",
+    "createdBy": "teacher-1",
+    "totalSeats": 10,
+    "status": "available"
+  },
+  {
+    "name": "Intermediate Algebra",
+    "code": "MATH 073",
+    "description": "",
+    "instructor": "Prof. Y",
+    "credits": 3,
+    "week": 1,
+    "classDay": [
+      "M",
+      "W",
+      "V"
+    ],
+    "seats": 0,
+    "isGeneralEd": true,
+    "id": "4526ceaf-a114-473c-8282-9cca03020913",
+    "createdBy": "teacher-1",
+    "totalSeats": 0,
+    "status": "full"
+  },
+  {
+    "id": "97181016-9392-4d9c-b762-761b43f8591e",
+    "name": "Computing Logic",
+    "code": "SDEV 120",
+    "description": "Algorithm development and implementation.",
+    "instructor": "Prof. Mongoose",
+    "credits": 3,
+    "week": 2,
+    "classDay": [
+      "V"
+    ],
+    "seats": 0,
+    "status": "full",
+    "createdBy": "teacher-1"
+  },
+  {
+    "id": "3a6c780c-0016-43b4-8e7f-af7acff66c2b",
+    "name": "Workforce Prep: CompTIA Security+ Certifications",
+    "code": "CSIA 106",
+    "description": "Cybersecurity workforce preparation",
+    "instructor": "Prof. Psaro",
+    "credits": 3,
+    "week": 1,
+    "classDay": [
+      "V"
+    ],
+    "seats": 0,
+    "status": "full",
+    "createdBy": "teacher-1"
+  },
+  {
+    "id": "2be81d11-c5ce-4051-85d9-a785eb0fefe9",
+    "name": "College Composition",
+    "code": "ENGL 101",
+    "description": "Develops college-level writing, grammar, research, and essay composition skills.",
+    "instructor": "Prof. Mills",
+    "credits": 3,
+    "week": 2,
+    "classDay": [
+      "T",
+      "TH"
+    ],
+    "seats": 15,
+    "isGeneralEd": true,
+    "totalSeats": 15,
+    "status": "available",
+    "createdBy": "teacher-2"
+  },
+  {
+    "name": "Introduction to Literature",
+    "code": "ENGL 205",
+    "description": "Explores fiction, poetry, drama, and literary analysis from different periods.",
+    "instructor": "Prof. Carter",
+    "credits": 6,
+    "week": 1,
+    "classDay": [
+      "F",
+      "W",
+      "M"
+    ],
+    "seats": 15,
+    "isGeneralEd": true,
+    "id": "a09a7de6-e0ab-4f16-be9f-5a67d88c6c62",
+    "createdBy": "teacher-2",
+    "totalSeats": 15,
+    "status": "available"
+  },
+  {
+    "id": "952b6507-049e-4fa4-8ad2-7ada3c88dcad",
+    "name": "Introduction to Statisctics",
+    "code": "MATH 150",
+    "description": "Introduces data analysis, probability, statistical methods, and interpretation of results.",
+    "instructor": "Prof. Prime",
+    "credits": 3,
+    "week": 1,
+    "classDay": [
+      "M",
+      "V"
+    ],
+    "seats": 27,
+    "isGeneralEd": true,
+    "totalSeats": 27,
+    "status": "available",
+    "createdBy": "teacher-2"
+  },
+  {
+    "id": "efed998a-7f00-4da8-9184-db5fca6ad4df",
+    "name": "World History",
+    "code": "HIST 103",
+    "description": "Studies important civilizations, historical events, and cultural developments around the world.",
+    "instructor": "Prof. Aztec",
+    "credits": 3,
+    "week": 2,
+    "classDay": [
+      "V"
+    ],
+    "seats": 16,
+    "isGeneralEd": true,
+    "totalSeats": 16,
+    "status": "available",
+    "createdBy": "teacher-2"
+  },
+  {
+    "id": "83d705df-c5a3-4b4e-a2d2-adfa88c51622",
+    "name": "Environmental Science",
+    "code": "SCI 119",
+    "description": "Explores ecosystems, natural resources, climate, pollution, and environmental sustainability.",
+    "instructor": "Prof. Otoo",
+    "credits": 3,
+    "week": 2,
+    "classDay": [
+      "V",
+      "F"
+    ],
+    "seats": 34,
+    "isGeneralEd": true,
+    "totalSeats": 34,
+    "status": "available",
     "createdBy": "teacher-2"
   }
 ]

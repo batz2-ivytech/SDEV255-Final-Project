@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { API_BASE_URL } from "../api";
 
@@ -13,7 +14,8 @@ function createEmptyForm(instructorName = "") {
     week: "1",
     classDay: [],
     seats: 0,
-    status: "available"
+    status: "available",
+    isGeneralEd: false
   };
 }
 
@@ -21,6 +23,8 @@ function Courses({ role, user, token }) {
   const defaultInstructor = role === "teacher" ? user?.name || "" : "";
 
   const [courses, setCourses] = useState([]);
+  const [search, setSearch] = useState("");
+  const [generalEdOnly, setGeneralEdOnly] = useState(false);
   const [form, setForm] = useState(() => createEmptyForm(defaultInstructor));
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState("");
@@ -28,8 +32,9 @@ function Courses({ role, user, token }) {
   const [saving, setSaving] = useState(false);
 
   const isTeacher = role === "teacher";
+  const isStudent = role === "student";
+  const studentId = user?.id;
 
-  
   async function loadCourses() {
     try {
       const response = await fetch(API_URL);
@@ -132,7 +137,6 @@ function Courses({ role, user, token }) {
     }
   }
 
-  
   function handleEdit(course) {
     setEditingId(course.id);
 
@@ -144,8 +148,9 @@ function Courses({ role, user, token }) {
       credits: course.credits,
       week: course.week,
       classDay: course.classDay || [],
-      seats: course.seats,
-      status: course.status
+      seats: course.totalSeats ?? course.seats,
+      status: course.status,
+      isGeneralEd: course.isGeneralEd === true
     });
   }
 
@@ -184,6 +189,56 @@ function Courses({ role, user, token }) {
       setError(err.message);
     }
   }
+
+  // ADD a course to the student's review
+  async function handleAdd(course) {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/studentList/${studentId}/courses`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(course)
+        }
+      );
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to add course.");
+      }
+
+      setError("");
+      await loadCourses();
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  const filteredCourses = courses.filter((course) => {
+    const searchText = search.toLowerCase().trim();
+
+    const matchesSearch =
+      course.name.toLowerCase().includes(searchText) ||
+      course.code.toLowerCase().includes(searchText) ||
+      (course.isGeneralEd === true &&
+        ["general education", "general ed", "gen ed", "mandatory"].some(
+          (term) => term.includes(searchText) || searchText.includes(term)
+        ));
+
+    const matchesGeneralEd =
+      !generalEdOnly || course.isGeneralEd === true;
+
+    return matchesSearch && matchesGeneralEd;
+  });
+
+  const firstWeekCourses = filteredCourses
+    .filter((course) => Number(course.week) === 1)
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  const secondWeekCourses = filteredCourses
+    .filter((course) => Number(course.week) === 2)
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
     <main className="courses-container">
@@ -255,30 +310,38 @@ function Courses({ role, user, token }) {
                 <option value="2">2nd Week</option>
               </select>
             </label>
-            
-            const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Virtual"];
-
-            <label>
+            <label className="class-days-field">
               Class Days
-              <div className="class-days">
-                {days.map((day) => (
-                  <label key={day}>
+              <div className="class-day-options">
+                {[
+                  { value: "M", label: "Monday" },
+                  { value: "T", label: "Tuesday" },
+                  { value: "W", label: "Wednesday" },
+                  { value: "TH", label: "Thursday" },
+                  { value: "F", label: "Friday" },
+                  { value: "V", label: "Virtual" }
+                ].map((day) => (
+                  <div key={day.value} className="class-day-option">
                     <input
                       type="checkbox"
-                      checked={form.classDay.includes(day)}
-                      onChange={(e) => {
-                        const classDay = e.target.checked
-                          ? [...form.classDay, day]
-                          : form.classDay.filter((selectedDay) => selectedDay !== day);
-                        setForm({ ...form, classDay });
+                      checked={form.classDay.includes(day.value)}
+                      onChange={(event) => {
+                        const checked = event.target.checked;
+                        setForm((previous) => ({
+                          ...previous,
+                          classDay: checked
+                            ? [...previous.classDay, day.value]
+                            : previous.classDay.filter((d) => d !== day.value)
+                        }));
                       }}
                     />
-                    {day}
-                  </label>
+                    {day.label}
+                  </div>
                 ))}
               </div>
             </label>
-            
+          
+
             <label>
               Seats Available
               <input
@@ -289,13 +352,28 @@ function Courses({ role, user, token }) {
                 onChange={handleChange}
               />
             </label>
-            
+
             <label>
               Status
               <select name="status" value={form.status} onChange={handleChange}>
                 <option value="available">Available</option>
                 <option value="full">Full</option>
               </select>
+            </label>
+
+            <label className="general-ed-checkbox">
+              <input
+                type="checkbox"
+                name="isGeneralEd"
+                checked={form.isGeneralEd}
+                onChange={(event) =>
+                  setForm((previous) => ({
+                    ...previous,
+                    isGeneralEd: event.target.checked
+                  }))
+                }
+              />
+              General Education
             </label>
 
             <button className="portal-button" type="submit" disabled={saving}>
@@ -315,58 +393,158 @@ function Courses({ role, user, token }) {
         </section>
       )}
 
-      <section className="course-list">
-        <h2>Available Courses</h2>
+      <section className="course-list-section">
+        {isStudent && (
+          <h4 className="general-ed-note">
+            *You only need ONE OF EACH type of mandatory class: ENGL, MATH, SCI & HIST.*
+          </h4>
+        )}
+
+        {isStudent && (
+          <p className="general-ed-note2">
+            But you can take as many General Education courses as you want.
+          </p>
+        )}
+
+        {isStudent && (
+          <>
+            <input
+              type="text"
+              className="course-search"
+              placeholder="Search by course name, code, or General Education..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+
+            <label className="general-ed-filter">
+              <input
+                type="checkbox"
+                checked={generalEdOnly}
+                onChange={(event) => setGeneralEdOnly(event.target.checked)}
+              />
+              Show General Education courses only
+            </label>
+          </>
+        )}
 
         {loading ? (
           <p>Loading courses...</p>
-        ) : courses.length === 0 ? (
+        ) : filteredCourses.length === 0 ? (
           <p>No courses available.</p>
         ) : (
-          courses.map((course) => {
-            const canManage = isTeacher && course.createdBy === user?.id;
+          <>
+            {firstWeekCourses.length > 0 && (
+              <div className="course-week-group">
+                <h3 className="course-week-heading">1st Week Courses</h3>
 
-            return (
-              <article className="course-card" key={course.id}>
-                <h3>
-                  {course.code} - {course.name}
-                </h3>
-                <p>{course.description}</p>
-                <p>Instructor: {course.instructor}</p>
-                <p>Credit Hours: {course.credits}</p>
-                <p>Week: {course.week === "2" ? "2nd" : "1st"} Week</p>
-                <p>Class Day: {course.classDay}</p>
-                <p>
-                  Seats: {course.seats} —{" "}
-                  <strong>{course.status === "available" ? "Available" : "Full"}</strong>
-                </p>
+                {firstWeekCourses.map((course) => {
+                  const canManage = isTeacher && course.createdBy === user?.id;
 
-                {canManage && (
-                  <div className="course-actions">
-                    <button
-                      onClick={() => handleEdit(course)}
-                      disabled={saving}
-                    >
-                      Edit
-                    </button>
+                  return (
+                    <article className="course-card" key={course.id}>
+                      <h3>{course.code} - {course.name}</h3>
+                      {course.isGeneralEd === true && (
+                        <span className="general-ed-label">General Education</span>
+                      )}
+                      <p>{course.description}</p>
+                      <p>Instructor: {course.instructor}</p>
+                      <p>Credit Hours: {course.credits}</p>
+                      <p>Week: 1st Week</p>
+                      <p>Class Day: {course.classDay.join(", ")}</p>
+                      <p>
+                        Seats: {course.seats} —{" "}
+                        <strong>
+                          {course.status === "available" ? "Available" : "Full"}
+                        </strong>
+                      </p>
 
-                    <button
-                      onClick={() => handleDelete(course.id)}
-                      disabled={saving}
-                    >
-                      Delete
-                    </button>
-                  </div>
-                )}
+                      {isStudent && (
+                        <button
+                          onClick={() => handleAdd(course)}
+                          disabled={Number(course.seats) <= 0}
+                        >
+                          {Number(course.seats) <= 0 ? "Full" : "Add"}
+                        </button>
+                      )}
 
-                {isTeacher && !canManage && (
-                  <p className="course-owner-note">
-                    Managed by another instructor
-                  </p>
-                )}
-              </article>
-            );
-          })
+                      {canManage && (
+                        <div className="course-actions">
+                          <button onClick={() => handleEdit(course)} disabled={saving}>
+                            Edit
+                          </button>
+                          <button onClick={() => handleDelete(course.id)} disabled={saving}>
+                            Delete
+                          </button>
+                        </div>
+                      )}
+
+                      {isTeacher && !canManage && (
+                        <p className="course-owner-note">
+                          Managed by another instructor
+                        </p>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+
+            {secondWeekCourses.length > 0 && (
+              <div className="course-week-group">
+                <h3 className="course-week-heading">2nd Week Courses</h3>
+
+                {secondWeekCourses.map((course) => {
+                  const canManage = isTeacher && course.createdBy === user?.id;
+
+                  return (
+                    <article className="course-card" key={course.id}>
+                      <h3>{course.code} - {course.name}</h3>
+                      {course.isGeneralEd === true && (
+                        <span className="general-ed-label">General Education</span>
+                      )}
+                      <p>{course.description}</p>
+                      <p>Instructor: {course.instructor}</p>
+                      <p>Credit Hours: {course.credits}</p>
+                      <p>Week: 2nd Week</p>
+                      <p>Class Day: {course.classDay.join(", ")}</p>
+                      <p>
+                        Seats: {course.seats} —{" "}
+                        <strong>
+                          {course.status === "available" ? "Available" : "Full"}
+                        </strong>
+                      </p>
+
+                      {isStudent && (
+                        <button
+                          onClick={() => handleAdd(course)}
+                          disabled={Number(course.seats) <= 0}
+                        >
+                          {Number(course.seats) <= 0 ? "Full" : "Add"}
+                        </button>
+                      )}
+
+                      {canManage && (
+                        <div className="course-actions">
+                          <button onClick={() => handleEdit(course)} disabled={saving}>
+                            Edit
+                          </button>
+                          <button onClick={() => handleDelete(course.id)} disabled={saving}>
+                            Delete
+                          </button>
+                        </div>
+                      )}
+
+                      {isTeacher && !canManage && (
+                        <p className="course-owner-note">
+                          Managed by another instructor
+                        </p>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </>
         )}
       </section>
     </main>

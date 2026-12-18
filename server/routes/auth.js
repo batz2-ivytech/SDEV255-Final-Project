@@ -37,7 +37,7 @@ function readUsers() {
         passwordHash: defaultHash
       },
       {
-        id: "student-1",
+        id: "768490",
         username: "student1",
         name: "Jessica Albert",
         role: "student",
